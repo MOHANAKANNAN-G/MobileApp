@@ -1136,7 +1136,7 @@ class _HomeContentState extends State<HomeContent>
                   Expanded(
                     child: _quickAction(
                       icon: Icons.bolt_rounded,
-                      title: 'Breakinsdertyuhg',
+                      title: 'Breaking',
                       subtitle: 'Latest news',
                       color: AppTheme.primaryColor,
                       onTap: () {

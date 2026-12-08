@@ -97,7 +97,9 @@ class NewsController extends GetxController {
     }
   }
 
-  Future<void> refreshNews() async {}
+  Future<void> refreshNews() async {
+    await fetchNews(page: 1);
+  }
 
   @override
   void onClose() {

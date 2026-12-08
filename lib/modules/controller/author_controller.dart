@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 class AuthorController extends GetxController {
   final AuthorService _service = AuthorService();
+  String _slug = '';
 
   final author = Rxn<AuthorModel>();
   final articles = <ArticleModel>[].obs;
@@ -18,6 +19,7 @@ class AuthorController extends GetxController {
 
   Future<void> fetchAuthor(bool refresh, String slug) async {
     if (isLoading.value || isLoadingMore.value) return;
+    _slug = slug;
 
     if (refresh) {
       currentPage = 1;
@@ -65,7 +67,7 @@ class AuthorController extends GetxController {
 
     try {
       final result = await _service.fetchAuthor(
-        slug: 'jenita-henry',
+        slug: _slug,
         page: currentPage,
         perPage: perPage,
       );
